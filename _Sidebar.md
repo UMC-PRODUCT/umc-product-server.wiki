@@ -1,4 +1,4 @@
-# 프로덕트팀 서버
+# [프로덕트팀 SERVER](https://github.com/UMC-PRODUCT/umc-product-server/wiki)
 
 ## 📌 프로젝트 개요
 
