@@ -11,8 +11,7 @@ import static com.umc.product.notice.domain.QNotice.notice; // (O)
 3. 함수의 매개변수가 2개 이상이고, 길어지는 경우 줄바꿈을 통해서 구분해주세요.
 
 ```java
-// 틀린 경우
-
+// 틀린 경우 : 마지막 매개변수 뒤에 줄바꿈을 하지 않음
 public Page<Notice> findByClassification(
 	NoticeClassification classification,
 	Pageable pageable) {
@@ -20,6 +19,7 @@ public Page<Notice> findByClassification(
 	// .. some code
 }
 
+// 틀린 경우: 줄바꿈을 아예 하지 않았음
 public Page<Notice> findByClassification(NoticeClassification classification, Pageable pageable) {
 	// .. some code
 }
