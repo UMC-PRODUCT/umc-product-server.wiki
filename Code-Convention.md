@@ -42,3 +42,14 @@ public Page<Notice> findByClassification(
 <img width="631" height="399" alt="image" src="https://github.com/user-attachments/assets/91997be6-8590-47f4-9ec1-0a4b5ca95fdd" />
 
 _위 사진과 같은 경우를 방지합니다._
+
+5. 한 패키지 안에 파일이 과도하게 많아지는 경우 최하위 단계에 한하여 패키지 분리를 허용합니다.
+
+_e.g._ 
+- `community.application.port.in.post.*` & `community.application.port.in.comment.*` (O)
+- `community.application.port.post.*` & `community.application.port.comment.*` (X)
+
+6. 변수명은 그 의미를 명확하게 전달할 수 있도록 작명하여야 합니다.
+
+특히 `member`나 `challenger` 관련 변수는 반드시 둘 중 어떤걸 의미하는지 변수명에 명시해주세요.
+_e.g._ `authorId` (X) `authorMemberId` (O) 
