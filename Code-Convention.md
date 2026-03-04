@@ -37,3 +37,8 @@ public Page<Notice> findByClassification(
 }
 ```
 
+4. Controller의 매개변수에는 `@ParameterObject`을 이용해서 Swagger에서 정상적으로 모든 필드가 보여질 수 있도록 해주세요.
+
+<img width="631" height="399" alt="image" src="https://github.com/user-attachments/assets/91997be6-8590-47f4-9ec1-0a4b5ca95fdd" />
+
+_위 사진과 같은 경우를 방지합니다._
