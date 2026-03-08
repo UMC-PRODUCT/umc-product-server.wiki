@@ -6,7 +6,9 @@ QNotice notice = QNotice.notice; // (X)
 import static com.umc.product.notice.domain.QNotice.notice; // (O)
 ```
 
-### 2. DTO에는 `@Builder`를 반드시 붙여주세요. `new` 생성자는 필드 순서에 영향을 받아서 추후 코드 변경에 제약사항이 발생합니다.
+### 2. DTO에는 `@Builder`를 반드시 붙여주세요.
+
+`new` 생성자는 필드 순서에 영향을 받아서 추후 코드 변경에 제약사항이 발생합니다.
 
 ### 3. 함수의 매개변수가 2개 이상이고, 길어지는 경우 줄바꿈을 통해서 구분해주세요.
 
@@ -61,7 +63,7 @@ _e.g._ `authorId` (X) `authorMemberId` (O)
 
 ### 8. Hexagonal Architecture 구조를 반드시 준수해주세요.
 
-Controller, UseCase, Domain 단 객체를 분리해주세요.
+Controller, UseCase, Domain 단의 DTO를 분리해주세요.
 
 - Controller: `*Response` `*Request`
 - UseCase: `*Info`
