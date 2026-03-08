@@ -69,3 +69,19 @@ Controller, UseCase, Domain 단의 DTO를 분리해주세요.
 - Controller: `*Response` `*Request`
 - UseCase: `*Info`
 - Domain: `*`
+
+### 9. 정적 팩토리 메소드를 적극적으로 사용해주세요.
+
+`create`, `from`, `of` 등 정적 팩토리 메소드를 적극적으로 활용해주세요.  
+상황 별로 사용해야 하는 정적 팩토리 메소드 명명 규칙은 아래와 같습니다.  
+
+| 메소드명 | 설명 | 예시 |
+|---|---|---|
+| `of` | 여러 매개변수를 받아 인스턴스 반환 | `LocalDate.of(2026, 3, 8)` |
+| `from` | 단일 매개변수를 받아 인스턴스 반환 | `Instant.from(temporal)` |
+| `valueOf` | `of`와 동일, 더 자세한 버전 | `BigInteger.valueOf(100)` |
+| `instance` / `getInstance` | 싱글톤 등 동일 인스턴스 반환 | `Calendar.getInstance()` |
+| `create` / `newInstance` | 매번 새 인스턴스 반환 보장 | `Array.newInstance(type, len)` |
+| `get{Type}` | 다른 타입의 인스턴스 반환 | `Files.getFileStore(path)` |
+| `new{Type}` | 다른 타입의 새 인스턴스 반환 | `Files.newBufferedReader(path)` |
+| `{type}` | `get{Type}`, `new{Type}` 축약형 | `Collections.list(enum)` |
