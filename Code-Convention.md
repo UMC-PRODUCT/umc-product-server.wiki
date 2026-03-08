@@ -56,10 +56,11 @@ _e.g._
 특히 `member`나 `challenger` 관련 변수는 반드시 둘 중 어떤걸 의미하는지 변수명에 명시해주세요.
 _e.g._ `authorId` (X) `authorMemberId` (O) 
 
-### 7. Controller에서는 Response DTO 객체를 반환하여야 합니다. Primitive Type여서는 안되며, `ApiResponse`로 래핑하지 않습니다.
+### 7. Controller에서는 Response DTO 객체를 반환하여야 합니다. 
 
+- Primitive Type여서는 안되며, `ApiResponse`로 래핑하지 않습니다.
 - 공통 응답 형식 처리를 위해서 `ApiResponse`를 래핑하는 역할은 `com.umc.product.global.response.GlobalResponseWrapper`가 담당합니다.
-  - 단, `String`을 응답할 경우 래핑되지 않으므로 String만 반환하여야 하는 경우 반드시 Response DTO 객체를 활용해주세요.
+  - 단, `String`을 응답할 경우 래핑되지 않으므로 유의해주세요. (규칙을 지켜서, Response DTO 객체를 반환한다면 걱정할 이유는 없겠죠?)
 
 ### 8. Hexagonal Architecture 구조를 반드시 준수해주세요.
 
