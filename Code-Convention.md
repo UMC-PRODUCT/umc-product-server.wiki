@@ -85,3 +85,10 @@ Controller, UseCase, Domain 단의 DTO를 분리해주세요.
 | `get{Type}` | 다른 타입의 인스턴스 반환 | `Files.getFileStore(path)` |
 | `new{Type}` | 다른 타입의 새 인스턴스 반환 | `Files.newBufferedReader(path)` |
 | `{type}` | `get{Type}`, `new{Type}` 축약형 | `Collections.list(enum)` |
+
+
+### 10. 도메인 내에서 의도적으로 예외를 호출할 때는 반드시 `BusinessExcpetion`을 extend 한 `*DomainException`을 생성해서 사용해주세요.
+
+`v1.3.0` 이후에 `abstract class`로 변경하여, Code-Level에서 강제할 예정입니다.
+
+ 
