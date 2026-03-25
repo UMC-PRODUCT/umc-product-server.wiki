@@ -1,7 +1,7 @@
 <div align="center">
 
-  <h1>🌱 UMC 프로덕트팀 서버 위키</h1>
-  <h3>챌린저들과 함께 성장하는 프로덕트팀, 그 뒤에서 함께합니다.</h3>
+  <h1>🌱 UMC PRODUCT 서버팀 Wiki</h1>
+  <h3>Focus on Growth, We Handle the Ops.</h3>
   
   
   <img alt="banner" width="1000" src="https://github.com/user-attachments/assets/d8ffb7f6-6bc0-4aca-a0db-0e6133d6794c" />
@@ -29,5 +29,5 @@
 ---
 
 <p align="center">
-  ✨ UMC 프로덕트팀 산하 서버 파트는 챌린저 여려분들의 성장 뒤에서 묵묵히 함께 합니다 ✨
+  ✨ 서버팀은 챌린저 여러분들의 성장을 위해, 뒤에서 묵묵히 함께하겠습니다. ✨
 </p>
