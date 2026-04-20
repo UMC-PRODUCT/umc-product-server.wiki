@@ -1,4 +1,9 @@
+---
+createdAt: 2026-03-24T08:25
+updatedAt: 2026-04-20T17:30
+---
 > 2026.03.24 중앙대학교 하늘/박경운 최초 작성
+>
 > 2026.04.20 중앙대학교 하늘/박경운 UseCase 관련 컨벤션 업데이트
 
 
@@ -99,7 +104,7 @@ List 형태에서도 `find`와 `get`은 동일하게 구분됩니다. Fail-toler
 
 ## Entity 작성 규칙
 
-### `@Table` 어노테이션에 `name` 필드를 반드시 명시하되, 단수형을 사용해주세요.
+### BaseEntity를 extend 하시고, `@Table` 어노테이션에 `name` 필드를 반드시 명시하되, 단수형을 사용해주세요.
 
 추후 Entity 명칭이 변경되더라도 DB에 영향이 가지 않도록 `name` 필드를 사용해주세요. 또한, 테이블명은 단수형으로 통일합니다.
 
@@ -111,6 +116,11 @@ List 형태에서도 `find`와 `get`은 동일하게 구분됩니다. Fail-toler
 public class Challenger extends BaseEntity {
 ```
 
+### Flyway 파일을 잘 작성해주세요.
+
+`src/main/resources/db/migration`에 위치한 Flyway Migration 파일을 잘 작성해주세요.
+Versioning 규칙은 `VYYYY.MM.DD.HH.SS__some_reason.sql` 입니다.
+
 ### `@NoArgsConstructor(access = AccessLevel.PROTECTED)`를 반드시 사용해주세요.
 
 ```java
@@ -121,7 +131,7 @@ public class Challenger extends BaseEntity {
 @NoArgsConstructor
 ```
 
-### `@Builder`는 private 생성자에 붙여주세요.
+### Entity Class Level `@Builder`는 사용하지 마세요.
 
 ```java
 // ✅ Good: 생성자에서 초기 상태를 강제할 수 있음
@@ -138,6 +148,10 @@ private Challenger(Long memberId, ChallengerPart part, Long gisuId) {
 @Entity
 public class Challenger { ... }
 ```
+
+생성 경로나 필드 개수 등에 따라서 정적 팩토리 메소드나 `private` 생성자에 `@Builder` 패턴을 적용하는 식으로 유동적이되, 확장성 있도록 사용해주세요.
+
+Class Level `@Builder`는 절대 사용하지 말아주세요. (추후 필드 누락 등 잠재적인 문제가 많이 발생)
 
 ### 다른 도메인 Entity는 ID로만 참조해주세요.
 
