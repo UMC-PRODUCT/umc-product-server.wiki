@@ -90,8 +90,6 @@ Controller, UseCase, Domain 단의 DTO를 분리해주세요.
 
 아래 표와 같이, `findBy`와 `getBy`를 적절히 구분하여 제작해 `null` 처리를 타 도메인에서 유연하게 할 수 있도록 해주세요.
 
-List 형태에서도 `find`와 `get`은 동일하게 구분됩니다. Fail-tolerance가 있는건 `find`, 
-
 > *e.g.* 탈퇴한 사용자에 대한 정보를 조회하는 경우, `getBy`를 사용하게 되면 `try-catch` 없이는 무조건 터지므로 `findBy`를 사용하여 사용하는 입장에서 `Optional`을 이용하여 요구사항에 맞게 구현할 수 있도록 합니다.
 
 | 반환            | Prefix         | 예시                          | 비고                                                                                              |
